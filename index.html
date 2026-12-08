@@ -45,6 +45,12 @@
   ];
   const EYE_CY = 194;
 
+  // 눈 전체 위치 보정 (디자인 좌표, +면 프로토타입 기준 아래쪽)
+  // 30 ≈ 아이폰 크기 화면에서 약 5mm. 주소 뒤에 ?y=40 처럼 붙이면 바로 조절 가능
+  const params = new URLSearchParams(location.search);
+  const OFFSET_X = parseFloat(params.get('x')) || 0;
+  const OFFSET_Y = params.has('y') ? (parseFloat(params.get('y')) || 0) : 30;
+
   // [y, [열 인덱스]]
   const SHAPES = {
     메인: [[99,[1,2]],[137,[0,1,2,3]],[175,[0,1,2,3]],[213,[0,1,2,3]],[251,[0,1,2,3]],[289,[1,2]]],
@@ -187,7 +193,7 @@
     ctx.translate(cv.width / 2, cv.height / 2);
     if (portrait) ctx.rotate(Math.PI / 2);
     ctx.scale(s, s);
-    ctx.translate(-W / 2, -H / 2);
+    ctx.translate(-W / 2 + OFFSET_X, -H / 2 + OFFSET_Y);
 
     const b = blinkAmount(now);
     const sy = 1 - 0.88 * b;
